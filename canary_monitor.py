@@ -52,11 +52,11 @@ def deploy_canaries(root_directory):
     
     for root, dirs, files in os.walk(root_directory):
         # Skip hidden directories
-        dirs[:] = [d for d in dirs if not d.startswith('.')]
+        dirs[:] = [d for d in dirs if not d.startswith('.') and not os.path.islink(os.path.join(root, d))]
         
         canary_path = os.path.join(root, CANARY_FILENAME)
         try:
-            with open(canary_path, 'w') as f:
+            with open(canary_path, 'x', encoding='utf-8') as f:
                 f.write(CANARY_CONTENT)
             
             # Hide the file on Windows platforms
