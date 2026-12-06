@@ -1,5 +1,3 @@
-#### `canary_monitor.py`
-```python
 import os
 import sys
 import argparse
